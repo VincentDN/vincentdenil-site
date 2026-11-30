@@ -40,6 +40,7 @@ tr+tr td{border-top:1px dotted rgba(44,26,63,.25)}
 .commission p{font-size:1.02rem;margin:0 0 8px}
 .hero{display:block;width:100%;height:auto;margin:0 0 22px;border:3px solid var(--gold);box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .portrait{float:right;width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:4px 0 10px 16px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.credits{font-size:.8rem;font-style:italic;color:#4a3566;text-align:center;margin:18px 0 0}
 @media (max-width:620px){.leaf{padding:34px 24px 40px}td,th{padding:4px 3px}p{font-size:1rem}}
 @media print{html,body{background:#fff}.paper{box-shadow:none}}
 </style>
@@ -113,9 +114,45 @@ tr+tr td{border-top:1px dotted rgba(44,26,63,.25)}
   <p>Aldor buys found magic items and delerium. He pays about half the listed value, but better rates go to proven associates.</p>
   <p class="note">Stock turns over each week. Ask again next Sunday.</p>
 
+  <p class="credits">Shop bell: "Door Bell old style" by lazymonk, CC0 (freesound.org/s/214306). Laugh: "Laughter, raw" by giddster, CC0 (freesound.org/s/336533).</p>
   <p class="foot">Stamped on the carriage door: <em>Aldor the Immense. Nothing is sold on credit.</em></p>
   <p class="foot"><a href="/projects/dnd/">back to the DND index</a></p>
 </article>
 
+<script>
+(function(){
+  // Art: current key art 75%, previous art 25%
+  var img=document.querySelector('img.hero');
+  if(img){
+    var pick=Math.random()<0.75?'aldors-shop-hero.jpg':'aldors-shop-hero-2.jpg';
+    img.src=pick;
+  }
+  // Sound: shop bell, then the laugh, once per page open.
+  // Browsers block autoplay with sound, so if the first try is refused,
+  // the sequence starts on the first click or key press instead.
+  var bell=new Audio('sfx/shop-bell.wav');
+  var laugh=new Audio('sfx/shop-laugh.wav');
+  bell.volume=0.6; laugh.volume=0.7;
+  function sequence(){
+    try{
+      bell.play().then(function(){
+        bell.onended=function(){ laugh.play().catch(function(){}); };
+      }).catch(function(){ armOnGesture(); });
+    }catch(e){ armOnGesture(); }
+  }
+  var armed=false;
+  function armOnGesture(){
+    if(armed) return; armed=true;
+    var go=function(){
+      document.removeEventListener('pointerdown',go);
+      document.removeEventListener('keydown',go);
+      sequence();
+    };
+    document.addEventListener('pointerdown',go);
+    document.addEventListener('keydown',go);
+  }
+  sequence();
+})();
+</script>
 </body>
 </html>
