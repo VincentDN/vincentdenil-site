@@ -5,5 +5,12 @@
     "source_sha256": "c519c05d989b711b51d80bf971c00053a190b107a1384c3de9a31799d0707733",
     "output_dir": "outbound/audio/founder-curriculum",
     "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "founder-thinking-ai-age-ep1-claudine-2026-11-30",
+    "source": "docs/walking-through-founder-thinking-ai-age-episode-1-full-text.md",
+    "source_sha256": "d55d5dc452257cfab75cca2ce22cccddca55a1a84c6eaa4b7189f1f8ea95e976",
+    "output_dir": "outbound/audio/founder-thinking-ai-age",
+    "voice": "en-GB-SoniaNeural"
   }
 ]
