@@ -26,7 +26,7 @@ h1{font-family:Cinzel,serif;font-size:1.5rem;letter-spacing:.08em;text-transform
 h2{font-family:Cinzel,serif;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin:24px 0 8px;padding-bottom:4px;border-bottom:1px solid rgba(168,128,31,.6)}
 .rule{height:2px;width:60%;margin:12px auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 p{margin:0 0 10px;font-size:1.05rem;line-height:1.45}
-.quote{font-style:italic;text-align:center;margin:0 0 14px;font-size:1rem}
+.quote{font-style:italic;text-align:center;margin:0 0 16px;font-size:1.45rem;line-height:1.35}
 .src{font-size:.8rem;font-style:italic;color:#4a3566;margin:0 0 6px}
 table{width:100%;border-collapse:collapse;font-size:1rem}
 td,th{padding:4px 6px;vertical-align:top;text-align:left}
@@ -59,11 +59,10 @@ tr+tr td{border-top:1px dotted rgba(44,26,63,.25)}
 <article class="leaf" aria-label="Aldor the Immense, magic items for sale">
   <div class="paper"></div>
   <img class="hero" src="aldors-shop-hero.jpg" alt="Aldor the Immense at his stall, a pipe in hand, with a party in the background" width="1600" height="893">
-  <p class="kicker">Emberwood Village, the carriage with gold filigree</p>
   <h1>Aldor the Immense</h1>
   <div class="rule"></div>
   <img class="portrait" src="aldors-face.jpg" alt="Aldor the Immense, smiling around his pipe">
-  <p class="quote">"Anyone who says money can't buy happiness doesn't know where to shop."</p>
+  <p class="quote" id="aldor-quote">"Anyone who says money can't buy happiness doesn't know where to shop."</p>
   <p class="src">Source: Canon, Dungeons of Drakkenheim (stock rules, prices and services). Stock rolled this week from the book's dice rules; consumables doubled per the DM. Level 4 pricing: homebrew.</p>
 
   <h2>Potions</h2>
@@ -152,6 +151,20 @@ tr+tr td{border-top:1px dotted rgba(44,26,63,.25)}
     document.addEventListener('keydown',go);
   }
   sequence();
+})();
+</script>
+<script>
+(function(){
+  var q=document.getElementById('aldor-quote');
+  if(!q) return;
+  var quotes=[
+    {w:0.6, t:'"Anyone who says money can\'t buy happiness doesn\'t know where to shop."'},
+    {w:0.2, t:'"My friends! it is so good to see you again - I see that glow on your faces; it is the money you are having, no? What can great Aldor do for you?"'},
+    {w:0.2, t:'"So many questions, so many mysteries - ho ho ho! But Aldor will always be there for you my friends! Always."'}
+  ];
+  var r=Math.random(), acc=0, pick=quotes[0];
+  for(var i=0;i<quotes.length;i++){ acc+=quotes[i].w; if(r<acc){ pick=quotes[i]; break; } }
+  q.textContent=pick.t;
 })();
 </script>
 </body>
