@@ -13,5 +13,20 @@
     "mp3_sha256": "6579d08583e3f040365d8e8eb09fab92c59200447b49f1f04b81c73cf18e96f2",
     "duration_seconds": 1018.08,
     "status": "delivered"
+  },
+  "founder-thinking-ai-age-ep1-claudine-2026-11-30": {
+    "request": {
+      "id": "founder-thinking-ai-age-ep1-claudine-2026-11-30",
+      "source": "docs/walking-through-founder-thinking-ai-age-episode-1-full-text.md",
+      "source_sha256": "d55d5dc452257cfab75cca2ce22cccddca55a1a84c6eaa4b7189f1f8ea95e976",
+      "output_dir": "outbound/audio/founder-thinking-ai-age",
+      "voice": "en-GB-SoniaNeural"
+    },
+    "generated_at": "2026-11-30T09:05:19.196950+00:00",
+    "mp3": "outbound/audio/founder-thinking-ai-age/walking-through-founder-thinking-ai-age-episode-1-full-text.mp3",
+    "report": "outbound/audio/founder-thinking-ai-age/walking-through-founder-thinking-ai-age-episode-1-full-text.validation.json",
+    "mp3_sha256": "529aa28c0923e8f8cf94baa7a8a5cc480c69e7817bca0160c9c79c997bc292ec",
+    "duration_seconds": 966.84,
+    "status": "delivered"
   }
 }

@@ -1,0 +1,114 @@
+{
+  "source": "docs/walking-through-founder-thinking-ai-age-episode-1-full-text.md",
+  "source_sha256": "d55d5dc452257cfab75cca2ce22cccddca55a1a84c6eaa4b7189f1f8ea95e976",
+  "voice": "en-GB-SoniaNeural",
+  "words": 2651,
+  "duration_seconds": 966.84,
+  "words_per_second": 2.7419221380993752,
+  "chunks": [
+    {
+      "chunk": 0,
+      "words": 181,
+      "duration": 66.096,
+      "words_per_second": 2.7384410554345195
+    },
+    {
+      "chunk": 1,
+      "words": 181,
+      "duration": 64.92,
+      "words_per_second": 2.7880468268638325
+    },
+    {
+      "chunk": 2,
+      "words": 178,
+      "duration": 64.44,
+      "words_per_second": 2.762259466170081
+    },
+    {
+      "chunk": 3,
+      "words": 159,
+      "duration": 58.224,
+      "words_per_second": 2.73083264633141
+    },
+    {
+      "chunk": 4,
+      "words": 147,
+      "duration": 51.408,
+      "words_per_second": 2.8594771241830066
+    },
+    {
+      "chunk": 5,
+      "words": 138,
+      "duration": 53.184,
+      "words_per_second": 2.594765342960289
+    },
+    {
+      "chunk": 6,
+      "words": 129,
+      "duration": 45.504,
+      "words_per_second": 2.834915611814346
+    },
+    {
+      "chunk": 7,
+      "words": 139,
+      "duration": 49.728,
+      "words_per_second": 2.79520592020592
+    },
+    {
+      "chunk": 8,
+      "words": 136,
+      "duration": 50.376,
+      "words_per_second": 2.6996982690169924
+    },
+    {
+      "chunk": 9,
+      "words": 164,
+      "duration": 59.496,
+      "words_per_second": 2.7564878311146965
+    },
+    {
+      "chunk": 10,
+      "words": 156,
+      "duration": 58.848,
+      "words_per_second": 2.6508972267536706
+    },
+    {
+      "chunk": 11,
+      "words": 141,
+      "duration": 48.6,
+      "words_per_second": 2.9012345679012346
+    },
+    {
+      "chunk": 12,
+      "words": 177,
+      "duration": 65.136,
+      "words_per_second": 2.717391304347826
+    },
+    {
+      "chunk": 13,
+      "words": 167,
+      "duration": 61.44,
+      "words_per_second": 2.7180989583333335
+    },
+    {
+      "chunk": 14,
+      "words": 173,
+      "duration": 59.328,
+      "words_per_second": 2.915992448759439
+    },
+    {
+      "chunk": 15,
+      "words": 155,
+      "duration": 62.568,
+      "words_per_second": 2.477304692494566
+    },
+    {
+      "chunk": 16,
+      "words": 130,
+      "duration": 47.544,
+      "words_per_second": 2.734309271411745
+    }
+  ],
+  "mp3_sha256": "529aa28c0923e8f8cf94baa7a8a5cc480c69e7817bca0160c9c79c997bc292ec",
+  "checks": "Per-chunk and combined duration plus full decoding; no human listening check"
+}
