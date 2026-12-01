@@ -31,9 +31,19 @@ Codex-authored episodes and briefings use **Alistair**, a male British persona, 
 
 For the Founders Curriculum conversation begun 2 November 2026, Vincent authorises merging completed changes to `main` at each turn after appropriate checks. This is conversation-scoped authorisation. Report genuine blockers without claiming a merge or audio delivery that did not happen.
 
-## Narrated audio delivery (standing rule)
+## Narrated audio delivery: Dropbox, not the repo (standing rule, Vincent, 1 December 2026)
 
-Narrated MP3s of Walking Through episodes and briefings are delivered to `outbound/audio/` (series in a subfolder), named after the MD they narrate, for Vincent to download from the repo. They are not site content: do not link them from `/projects/`, `/docs/` or any index, and do not put them next to the MD in `docs/`. `functions/outbound/` keeps `/outbound/` off the live site; the indexing rules above do not apply to `outbound/`. (Vincent, 1 Nov 2026.) How to make the MP3s (free Microsoft Edge voice `en-GB-SoniaNeural`, scripts and checks): [tools/narration/README.md](tools/narration/README.md).
+Only text goes to the repository. The Walking Through or briefing Markdown is committed under `docs/` as before; the narrated MP3 is **not** committed. It is delivered to Vincent's Dropbox folder **Studies, Bijscholingen, Documentation, Walking Through** (Dropbox path `FMP 25-26/3. Project/Studies, Bijscholingen, Documentation, Walking Through`; series in a subfolder), named after the MD it narrates. Do not write the folder's shared link into any repository file: it grants edit access.
+
+How to deliver:
+
+1. Render the MP3 in the session with `tools/narration/narrate.py` (see [tools/narration/README.md](tools/narration/README.md)) and run the duration and full-decode checks there.
+2. Ask Vincent for permission to write to that folder every time, by requesting his workstation's copy of it through Remote Control (in a cloud session: `list_computer_folders`, then `request_computer_folder`; the request itself is the permission prompt). Do not ask in chat first, and never write there without an approved request.
+3. Copy the verified MP3 into the folder, check its size or hash there, and report the Dropbox location. If the workstation or folder is unavailable, say delivery is blocked and hand over the MP3 in the chat meanwhile.
+
+The Dropbox connector cannot upload binary files, so it is not a delivery route; it may be used to check that the file has synced. Voices: Claudine `en-GB-SoniaNeural`; Codex uses Alistair, `en-GB-RyanNeural`, passed with `--voice`.
+
+This replaces the 1, 3 and 4 November 2026 rules that committed MP3s to `outbound/audio/` and queued them in `tools/narration/requests.json`. Do not add new requests to that queue. MP3s already in `outbound/audio/` stay until Vincent asks for a cleanup (he chose **only clean up when asked**, 4 November 2026); for such a request, preview the files and apply only the requested scope, without rewriting Git history.
 
 ## Agent instruction files (standing rule)
 
@@ -54,13 +64,3 @@ Never add rules, notes or tool preferences to `CLAUDE.md`; put them in this file
 When the provenance or rights of a file (image, scan, font, dataset, document) are unclear, do not publish it, add it to a shipping catalogue as cleared, or leave it as a bare link. Deliver the files as references into `outbound/rights-review/<source-name>/` (create `outbound/` if the repository has none), with human-legible file names (a readable title, reference number and date, never a hash or ID-only name). Add a `rights-review-sheet.csv` beside them with, for each file: the source page, the rights statement the source itself makes, why the provenance is murky, and blank reviewer, decision (CLEARED / NOT CLEARED / ASK SOURCE), date and notes columns. Human operators go through the sheet and clear the rights.
 
 Until a human marks a file CLEARED it must not ship. Never use search-engine image results (Google Images and similar) as a source for files that will be published or sold; use archives, museums and other sources that state their terms.
-
-
-
-Vincent, 3 November 2026: MP3 delivery must include committing the verified MP3 to `outbound/audio/` in the repository and merging it to `main` in this conversation. Temporary download artifacts alone do not complete delivery. Include the validation report when available and verify the committed file before reporting completion.
-
-## Reliable TTS repository delivery (Vincent, 4 November 2026)
-
-For every requested TTS delivery, append an explicit request to `tools/narration/requests.json` with a new unique ID, source SHA-256, source Markdown path, output directory under `outbound/audio/`, and the appropriate voice. Merge the request to `main`; the repository delivery workflow renders, validates and commits the MP3, validation report and delivery receipt to `main` for Vincent's local GitHub sync. This persistent repository-write workflow is authorised by Vincent's request to make delivery work every time. Do not treat temporary artifacts as final delivery. Check the run result and the MP3 on `main` before claiming success. Service failures must be reported; rerun the failed workflow after resolving them.
-
-Codex uses Alistair / `en-GB-RyanNeural`. Read `tools/narration/README.md` for the queue and retention procedure. Keep scripts permanently. Cleanup applies only to ledger-managed audio under the selected retention policy; never rewrite Git history or silently delete untracked legacy audio. Vincent selected **only clean up when asked** on 4 November 2026. Automatic deletion stays disabled; no scheduled cleanup. For an explicit cleanup request, preview the affected ledger-managed files and apply only the requested scope. Git cleanup also removes files from a synced working copy, so offline keepsakes must be copied outside that checkout.

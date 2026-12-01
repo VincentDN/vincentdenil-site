@@ -40,7 +40,7 @@ python3 tools/narration/narrate.py some.md out.mp3 --voice en-GB-LibbyNeural
 
 ## Where the MP3s go
 
-Follow the "Narrated audio delivery" standing rule in the repo's `AGENTS.md`. As of 1 Nov 2026, MP3s go to `outbound/audio/` (series in a subfolder), named after the MD they narrate, and are never linked from the site.
+Follow the "Narrated audio delivery" standing rule in the repo's `AGENTS.md`. Since 1 Dec 2026 MP3s are **not** committed to the repository: they go to Vincent's Dropbox folder "Studies, Bijscholingen, Documentation, Walking Through" (series in a subfolder), named after the MD they narrate, written through his workstation's copy of that folder after he approves each request. Only the Markdown is committed.
 
 ## Claude cloud sessions: TLS proxy
 
@@ -79,17 +79,9 @@ python3 tools/narration/narrate.py docs/walking-through-founder-curriculum-part-
 
 Apply the duration/word-count and completeness checks above before delivery. The narration ends at the first horizontal rule, before the reader’s companion and sources.
 
-## Standard delivery through GitHub sync
+## Retired: repository delivery queue (1 Nov to 1 Dec 2026)
 
-Every TTS request must finish with its MP3 committed under `outbound/audio/` on `main`. The `Narration repository delivery` workflow has repository write permission specifically to commit validated audio and its JSON records. Temporary Actions artifacts are not delivery.
-
-1. Commit the narration script. Append an object to `tools/narration/requests.json` with a unique `id`, `source` under `docs/`, exact `source_sha256`, `output_dir` under `outbound/audio/`, and `voice`. Use Ryan for Alistair and Sonia for Claudine.
-2. Merge the request to main. The workflow runs for request/policy changes or a manual dispatch; it never runs on untrusted pull requests.
-3. The existing chunk renderer checks duration and full decoding, retries failed chunks up to three times, and writes the MP3 and report. The delivery worker records completed request IDs in `outbound/audio/deliveries.json`.
-4. The workflow commits only audio/JSON under `outbound/audio/`. It rejects concurrent changes to sources, requests or narration code, and never force-pushes. If that check or a service call fails, inspect the log and rerun the failed job. A successful rerun reads the latest main.
-5. Verify the completed workflow and the file on main, then return its repository link. The user's normal GitHub sync downloads it.
-
-Delivered request IDs are immutable and are not regenerated after retention cleanup. For an intentional regeneration or voice change, append a new ID. MP3 names follow their source Markdown stem. Supported British voices: Ryan, Sonia and Libby. The shared renderer currently lives in `render_founder_part_four.py`; `deliver.py` sets its source, voice and output for each request.
+From 4 November to 1 December 2026, MP3s were queued in `requests.json`, rendered by the `Narration repository delivery` workflow and committed to `outbound/audio/` on `main`. That route is retired: do not add new requests to the queue. The workflow, `deliver.py` and the ledger in `outbound/audio/deliveries.json` stay so the MP3s already delivered can be managed and cleaned up on request.
 
 ### Cleanup and retention
 
