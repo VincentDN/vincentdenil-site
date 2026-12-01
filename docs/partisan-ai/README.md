@@ -1,5 +1,7 @@
 # PARTISAN — Internal documents
 
+The [KCC archival copy](https://github.com/VincentDN/kcc-internal/tree/main/archive/vincentdenil-site/docs/partisan-ai) is preserved in KCC Internal. This portfolio copy is the source for existing public URLs.
+
 Repo documents. None are deployed as pages; they do not affect the site `VERSION`
 and each carries its own version in its header comment.
 
