@@ -157,14 +157,15 @@ tr+tr td{border-top:1px dotted rgba(44,26,63,.25)}
 (function(){
   var q=document.getElementById('aldor-quote');
   if(!q) return;
-  var quotes=[
-    {w:0.6, t:'"Anyone who says money can\'t buy happiness doesn\'t know where to shop."'},
-    {w:0.2, t:'"My friends! it is so good to see you again - I see that glow on your faces; it is the money you are having, no? What can great Aldor do for you?"'},
-    {w:0.2, t:'"So many questions, so many mysteries - ho ho ho! But Aldor will always be there for you my friends! Always."'}
+  var featuredQuote='"These prices I am giving, hoon, my friends - all of Westemars laughs at my ruinous generosity!"';
+  var otherQuotes=[
+    '"Anyone who says money can\'t buy happiness doesn\'t know where to shop."',
+    '"My friends! it is so good to see you again - I see that glow on your faces; it is the money you are having, no? What can great Aldor do for you?"',
+    '"So many questions, so many mysteries - ho ho ho! But Aldor will always be there for you my friends! Always."'
   ];
-  var r=Math.random(), acc=0, pick=quotes[0];
-  for(var i=0;i<quotes.length;i++){ acc+=quotes[i].w; if(r<acc){ pick=quotes[i]; break; } }
-  q.textContent=pick.t;
+  q.textContent=Math.random()<0.5
+    ? featuredQuote
+    : otherQuotes[Math.floor(Math.random()*otherQuotes.length)];
 })();
 </script>
 </body>
